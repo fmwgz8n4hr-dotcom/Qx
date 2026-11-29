@@ -1,0 +1,13 @@
+#!name=飞常准 排队 v22 (probe)
+#!desc=v22 = v21 的全天补全 + 抓 /v4 接口真实请求体（只读，不改任何请求）
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+
+^https?:\/\/app\.variflight\.com\/v[0-9]+\/ url script-request-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/Qx@main/feeyo_body.js
+
+^https?:\/\/app\.variflight\.com\/airport\/(in|out)queuev5 url script-response-body https://files.catbox.moe/0oqshh.js
+
+^https?:\/\/app\.variflight\.com\/(v[0-9]+\/|airport|flight) url script-response-body https://files.catbox.moe/0oqshh.js
