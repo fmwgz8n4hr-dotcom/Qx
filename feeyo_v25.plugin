@@ -1,0 +1,9 @@
+#!name=飞常准 进港排队全天 v25
+#!desc=v25：主动翻 /airport/screenList(out=0 到达) 取全天，按到达时间合并；乘客数/延误从排队接口学习回填
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+
+^https?:\/\/app\.variflight\.com\/airport\/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/Qx@main/feeyo_v25.js
