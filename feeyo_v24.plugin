@@ -1,0 +1,9 @@
+#!name=飞常准 请求头抓取 v24
+#!desc=抓 /v4/airport/ 的完整请求头，不改任何请求
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+
+^https?:\/\/app\.variflight\.com\/v4\/airport\/ url script-request-header https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/Qx@main/feeyo_body3.js
