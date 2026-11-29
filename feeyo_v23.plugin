@@ -1,0 +1,9 @@
+#!name=飞常准 机场body抓取 v23
+#!desc=只抓 /v4/airport/ 的请求体，分段输出，不改任何请求
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+
+^https?:\/\/app\.variflight\.com\/v4\/airport\/ url script-request-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/Qx@main/feeyo_body2.js
