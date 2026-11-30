@@ -1,0 +1,8 @@
+#!name=飞常准 进港排队全天 v35（gcore 线路）
+#!desc=v35：修 screenList 500（lat/lng/reqid + 值编码）+ 诊断日志；脚本走 gcore.jsdelivr.net
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://gcore.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@main/qx/feeyo_v35.js
