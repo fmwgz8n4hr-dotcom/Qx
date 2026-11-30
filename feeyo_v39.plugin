@@ -1,0 +1,12 @@
+#!name=飞常准 v39
+#!desc=v39：抓取 App 自己的 screenList / quantizeScreenList / v4 overviewv6（AES 只读解密），合并进进港排队
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/screenList url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@b3dfbbf618714251c5852cb3c76f71cac8e08077/qx/feeyo_v39.js
+^https?://app.variflight.com/airport/quantizeScreenList url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@b3dfbbf618714251c5852cb3c76f71cac8e08077/qx/feeyo_v39.js
+^https?://app.variflight.com/v4/airport/overviewv6 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@b3dfbbf618714251c5852cb3c76f71cac8e08077/qx/feeyo_v39.js
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@b3dfbbf618714251c5852cb3c76f71cac8e08077/qx/feeyo_v39.js
+^https?://[^/]*variflight\.com/ url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@b3dfbbf618714251c5852cb3c76f71cac8e08077/qx/feeyo_v39.js
