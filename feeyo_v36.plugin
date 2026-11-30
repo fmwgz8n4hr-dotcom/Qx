@@ -1,0 +1,8 @@
+#!name=飞常准 进港排队全天 v36
+#!desc=v36：去掉百分号编码（保留 reqid/lat/lng），并打出收发两条完整 URL 供比对
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@main/qx/feeyo_v36.js
