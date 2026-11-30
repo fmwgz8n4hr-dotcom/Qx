@@ -1,0 +1,8 @@
+#!name=飞常准 进港排队全天 v35
+#!desc=v35：修 screenList 500（补 lat/lng/reqid + 值做百分号编码）+ 诊断日志 + 并发闸门
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@main/qx/feeyo_v35.js
