@@ -1,0 +1,8 @@
+#!name=飞常准 进港排队全天 v33
+#!desc=v33：可诊断日志 + 并发闸门(8s) + 无新增放行 + 近端游标 + 515 回退缓存
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@main/qx/feeyo_v33.js
