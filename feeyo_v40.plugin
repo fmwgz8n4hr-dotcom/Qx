@@ -1,0 +1,12 @@
+#!name=飞常准 v40（体检）
+#!desc=v40：记录 inqueuev5 列表的时间跨度、末尾几行、以及可能的锁定字段；抓取/合并逻辑保持
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/screenList url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@2ad167f1a4e5ccba583c7251fdcaceb6707695ef/qx/feeyo_v40.js
+^https?://app.variflight.com/airport/quantizeScreenList url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@2ad167f1a4e5ccba583c7251fdcaceb6707695ef/qx/feeyo_v40.js
+^https?://app.variflight.com/v4/airport/overviewv6 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@2ad167f1a4e5ccba583c7251fdcaceb6707695ef/qx/feeyo_v40.js
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@2ad167f1a4e5ccba583c7251fdcaceb6707695ef/qx/feeyo_v40.js
+^https?://[^/]*variflight\.com/ url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@2ad167f1a4e5ccba583c7251fdcaceb6707695ef/qx/feeyo_v40.js
