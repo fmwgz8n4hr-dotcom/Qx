@@ -1,0 +1,8 @@
+#!name=飞常准 探针（只记日志，不改数据）
+#!desc=把 variflight 域名下每个响应的 path/长度/形态打到 QX 日志，用来定位「机场排队」页面真正的接口；装这个时先关掉 feeyo_v32 插件
+
+[mitm]
+hostname = *.variflight.com, variflight.com
+
+[rewrite_local]
+^https?://[^/]*variflight\.com/ url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/Qx@main/feeyo_probe.js
