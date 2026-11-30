@@ -1,0 +1,10 @@
+#!name=飞常准 v38（看见模式）
+#!desc=v38：记录所有 variflight 请求（去重每分钟一次），用来定位全天数据来自哪个接口；保留 screenList 抓取 + 队列合并
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/screenList url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@0cd89043a71158556ed03eb82b07c54478465966/qx/feeyo_v38.js
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@0cd89043a71158556ed03eb82b07c54478465966/qx/feeyo_v38.js
+^https?://[^/]*variflight\.com/ url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@0cd89043a71158556ed03eb82b07c54478465966/qx/feeyo_v38.js
