@@ -1,0 +1,9 @@
+#!name=飞常准 进港排队全天 v37（复用 App 自己的请求）
+#!desc=v37：抓 App 自己请求的 screenList 结果存池，再合并进进港排队页；不再自造签名（脚本已固定到 commit）
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/screenList url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@13ae27232fbf261c3fbc7417d56a35bda93fadbc/qx/feeyo_v37.js
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@13ae27232fbf261c3fbc7417d56a35bda93fadbc/qx/feeyo_v37.js
