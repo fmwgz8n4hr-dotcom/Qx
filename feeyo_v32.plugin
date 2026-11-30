@@ -1,0 +1,8 @@
+#!name=飞常准 进港排队全天 v32
+#!desc=v32：近端游标(少翻 4~5 页) + 515/空返回回退缓存池 + 航站楼/登机口/机号回填 + 同日乘客数
+
+[mitm]
+hostname = app.variflight.com, *.variflight.com
+
+[rewrite_local]
+^https?://app.variflight.com/airport/(in|out)queuev5 url script-response-body https://cdn.jsdelivr.net/gh/fmwgz8n4hr-dotcom/feeyo-dy@main/qx/feeyo_v32.js
