@@ -1,7 +1,9 @@
 # ============================================================
 # Yui-laptop 分流规则  (Quantumult X 引用资源 - 分流)
 # 作用：访问本机/内网服务时永远 direct，不被代理节点劫走
-# 更新：2026-12-13
+# 更新：2026-12-19  修正：移除 127.0.0.0/8 与 10.0.0.0/8
+#   · 127.0.0.0/8 会拦住 QX tunnel 自己的本机回环，导致断网
+#   · 10.0.0.0/8 会覆盖 [general] 的 reflected_routes = 10.7.0.1/32
 # ============================================================
 
 # --- SMM 五个台子（国外平台）直连 ---
@@ -24,12 +26,9 @@ ip-cidr, 100.64.0.0/10, direct, no-resolve
 # --- Cloudflare 临时隧道（备用入口） ---
 host-suffix, trycloudflare.com, direct
 
-# --- 私有网段一律直连 ---
+# --- 私有网段直连（仅保留安全段；127/8 与 10/8 已移除） ---
 ip-cidr, 192.168.0.0/16, direct, no-resolve
-ip-cidr, 10.0.0.0/8, direct, no-resolve
 ip-cidr, 172.16.0.0/12, direct, no-resolve
-ip-cidr, 127.0.0.0/8, direct, no-resolve
-ip-cidr6, ::1/128, direct, no-resolve
 
 # --- 本机别名 / mDNS ---
 host, localhost, direct
