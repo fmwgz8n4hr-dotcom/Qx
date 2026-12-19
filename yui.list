@@ -4,6 +4,13 @@
 # 更新：2026-12-13
 # ============================================================
 
+# --- SMM 五个台子（国外平台）直连 ---
+host-suffix, likepromote.com, direct
+host-suffix, cgyinliu.com, direct
+host-suffix, paxsmm.com, direct
+host-suffix, smm1ok.com, direct
+host-suffix, yinliuku.com, direct
+
 # --- 自己的域名（Cloudflare Tunnel 到家） ---
 host-suffix, yuinode.dpdns.org, direct
 
